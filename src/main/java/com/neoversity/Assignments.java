@@ -13,7 +13,10 @@ public class Assignments {
      * @return String
      */
     public static String task1(List<String> names) {
-        return null;
+        return IntStream.range(0, names.size())
+            .filter(i -> i % 2 == 1)
+            .mapToObj(i -> i + ". " + names.get(i))
+            .collect(Collectors.joining(", "));
     }
 
     /**
@@ -24,7 +27,10 @@ public class Assignments {
      * @return список рядків у верхньому регістрі, відсортованих за спаданням
      */
     public static List<String> task2(List<String> items) {
-        return null;
+        return items.stream()
+            .map(String::toUpperCase)
+            .sorted(Comparator.reverseOrder())
+            .collect(Collectors.toList());
     }
 
     /**
@@ -36,7 +42,12 @@ public class Assignments {
      * @return рядок з відсортованими числами, розділеними комами
      */
     public static String task3(String[] array) {
-        return null;
+        return Arrays.stream(array)
+            .flatMap(s -> Arrays.stream(s.split(", ")))
+            .map(Integer::parseInt)
+            .sorted()
+            .map(String::valueOf)
+            .collect(Collectors.joining(", "));
     }
 
     /**
@@ -52,7 +63,7 @@ public class Assignments {
      * @return безкінечний стрім випадкових чисел
      */
     public static Stream<Long> task4(long a, long c, long m, long seed) {
-        return null;
+        return Stream.iterate(seed, x -> (a * x + c) % m);
     }
 
     /**
@@ -66,6 +77,12 @@ public class Assignments {
      * @return чергований стрім
      */
     public static <T> Stream<T> task5(Stream<T> first, Stream<T> second) {
-        return null;
+        List<T> list1 = first.toList();
+        List<T> list2 = second.toList();
+        int minSize = Math.min(list1.size(), list2.size());
+
+        return IntStream.range(0, minSize)
+            .boxed()
+            .flatMap(i -> Stream.of(list1.get(i), list2.get(i)));
     }
 }
